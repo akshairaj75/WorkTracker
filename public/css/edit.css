@@ -1,0 +1,504 @@
+/* =========================================================
+   BASE RESET / TONE
+========================================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f1f3f7;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+svg {
+    vertical-align: middle;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+}
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+.edit-container {
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 22px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #6b7280;
+}
+
+/* =========================================================
+   DATA TABLE
+========================================================= */
+.data-table {
+    background: #ffffff;
+    border-radius: 16px;
+    margin-bottom: 34px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+.work-status-title {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f3f4f6;
+}
+
+th {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+td {
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+.table-row {
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+    animation: fadeUp .35s ease forwards;
+    opacity: 0;
+}
+
+.table-row:hover {
+    background: #eef2ff;
+    transform: scale(1.003);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+.id-badge {
+    background: #e5e7eb;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.type-badge {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-solved {
+    background: #e6f9ee;
+    color: #047857;
+}
+
+.status-pending {
+    background: #fff7e6;
+    color: #92400e;
+}
+
+.status-stuck {
+    background: #fdecec;
+    color: #b91c1c;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+.empty-state td {
+    text-align: center;
+    padding: 50px;
+}
+
+.empty-icon {
+    margin-bottom: 12px;
+    color: #9ca3af;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(3px);
+}
+
+.modal-box {
+    position: relative;
+    background: #ffffff;
+    width: 520px;
+    max-width: 92%;
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+    z-index: 2;
+    transform: scale(.95);
+    transition: transform .3s ease;
+}
+
+.modal.active .modal-box {
+    transform: scale(1);
+}
+
+.ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: #ffffff;
+    border-radius: 20px 0 20px 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* =========================================================
+   DETAIL CARD
+========================================================= */
+.detail-card {
+    margin-top: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.card-item span {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.card-item p {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.card-item.wide {
+    grid-column: span 2;
+}
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+.updates-title {
+    margin-bottom: 18px;
+}
+
+.task-id {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.form-container {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.08);
+}
+
+.form-section-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.form-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: border .2s ease, box-shadow .2s ease;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+input[readonly] {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* =========================================================
+   FILE UPLOAD
+========================================================= */
+.file-section {
+    margin-top: 34px;
+}
+
+.file-input-wrapper input {
+    display: none;
+}
+
+.file-input-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.files_container {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.attachment-item {
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+}
+
+.attachment-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-files {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* =========================================================
+   SUBTASKS (PROGRESSIVE DISCLOSURE)
+========================================================= */
+.task_section {
+    margin-top: 36px;
+}
+
+.subtask-box {
+    background: #fafafa;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.07);
+    overflow: hidden;
+}
+
+.subtask-header {
+    padding: 14px 18px;
+    background: #f3f4f6;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.subtask-header.active {
+    background: #eef2ff;
+}
+
+.subtask-body {
+    display: none;
+    padding: 18px;
+    animation: slideDown .25s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Nested */
+.nested-list {
+    margin-top: 14px;
+    padding-left: 14px;
+    border-left: 3px solid #e5e7eb;
+}
+
+.nested-box {
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.nested-header {
+    padding: 12px 14px;
+    background: #f9fafb;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nested-header.active {
+    background: #eef2ff;
+}
+
+.nested-body {
+    display: none;
+    padding: 14px;
+}
+
+/* =========================================================
+   CHANGED STATE
+========================================================= */
+.changed {
+    box-shadow: 0 0 0 2px #6366f1;
+}
+
+/* =========================================================
+   ACTION BAR
+========================================================= */
+.form-actions {
+    margin-top: 28px;
+    text-align: right;
+    position: sticky;
+    bottom: 0;
+    padding-top: 20px;
+    background: linear-gradient(to top, #f1f3f7 60%, transparent);
+}
+
+.btn-save {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 26px rgba(79,70,229,.35);
+}
+
+.btn-save:hover {
+    background: #4338ca;
+}
+
+.btn-save:disabled {
+    background: #9ca3af;
+    box-shadow: none;
+    cursor: not-allowed;
+}
